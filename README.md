@@ -1,13 +1,15 @@
 # greptile skills
 
-[Agent Skills](https://agentskills.io) for automated PR review workflows. Supports GitHub, GitLab, and Perforce. Requires `git` + `gh` CLI (GitHub), `glab` CLI (GitLab), or `p4` CLI (Perforce).
+[Agent Skills](https://agentskills.io) for automated PR review workflows, packaged as a Claude Code
+plugin. Supports GitHub, GitLab, and Perforce. Requires `git` + `gh` CLI (GitHub), `glab` CLI
+(GitLab), or `p4` CLI (Perforce).
 
 ## Skills
 
 | Skill | Description |
 |-------|-------------|
-| [`check-pr`](check-pr/) | Check a PR/MR/CL for unresolved comments, failing checks, incomplete description. Fix and resolve. |
-| [`greploop`](greploop/) | Loop: trigger Greptile review, fix comments, re-review — until 5/5 confidence and zero comments. |
+| [`check-pr`](skills/check-pr/) | Check a PR/MR/CL for unresolved comments, failing checks, incomplete description. Fix and resolve. |
+| [`greploop`](skills/greploop/) | Loop: trigger Greptile review, fix comments, re-review — until 5/5 confidence and zero comments. |
 
 Both skills auto-detect the platform (GitHub, GitLab, or Perforce) from the environment.
 
@@ -23,28 +25,41 @@ Authenticate before use: `gh auth login`, `glab auth login`, or configure `P4POR
 
 ## Install
 
-```bash
-git clone https://github.com/greptileai/skills.git ~/.claude/skills/greptile
-cd ~/.claude/skills
-ln -s greptile/check-pr check-pr
-ln -s greptile/greploop greploop
+This repo is a Claude Code plugin marketplace. Add the marketplace, then install the plugin:
+
+```
+/plugin marketplace add greptileai/skills
+/plugin install greptile@greptile
 ```
 
-Or as a submodule:
+That's it — no clone, no symlinks. The plugin bundles every skill under [`skills/`](skills/).
+
+### Manual install (without the marketplace)
+
+For Claude Code versions without plugin support, clone the repo and symlink each skill into your
+skills directory so Claude Code finds it at `~/.claude/skills/<skill-name>/SKILL.md`:
 
 ```bash
-git submodule add https://github.com/greptileai/skills.git .skills/greptile
-ln -s greptile/check-pr .skills/check-pr
-ln -s greptile/greploop .skills/greploop
+git clone https://github.com/greptileai/skills.git ~/.claude/greptile-skills
+ln -s ~/.claude/greptile-skills/skills/check-pr ~/.claude/skills/check-pr
+ln -s ~/.claude/greptile-skills/skills/greploop ~/.claude/skills/greploop
 ```
-
-Claude Code discovers skills by looking for `SKILL.md` files at `~/.claude/skills/<skill-name>/SKILL.md`. Since this is a multi-skill repo, symlinks are needed to expose each sub-skill at the expected depth.
 
 ## Usage
 
-Invoke by name in your agent (e.g. `/check-pr 123` or `/greploop`). If no PR/MR/CL number is given, both skills auto-detect the PR/MR for the current branch, or the pending changelist for Perforce.
+Installed as a plugin, the skills are namespaced under the plugin name:
 
-For self-hosted GitLab instances whose hostname doesn't contain "gitlab", pass `--vcs gitlab` explicitly. For Perforce, pass `--vcs perforce` if auto-detection fails.
+```
+/greptile:check-pr 123
+/greptile:greploop
+```
+
+(With the manual symlink install they're invoked unqualified — `/check-pr`, `/greploop`.) If no
+PR/MR/CL number is given, both skills auto-detect the PR/MR for the current branch, or the pending
+changelist for Perforce.
+
+For self-hosted GitLab instances whose hostname doesn't contain "gitlab", pass `--vcs gitlab`
+explicitly. For Perforce, pass `--vcs perforce` if auto-detection fails.
 
 ## License
 

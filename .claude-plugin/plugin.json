@@ -1,0 +1,13 @@
+{
+  "name": "greptile",
+  "description": "Automated PR review workflows (check-pr, greploop) for GitHub, GitLab, and Perforce.",
+  "version": "1.3.0",
+  "author": {
+    "name": "Greptile",
+    "url": "https://github.com/greptileai"
+  },
+  "homepage": "https://www.greptile.com",
+  "repository": "https://github.com/greptileai/skills",
+  "license": "MIT",
+  "keywords": ["code-review", "greptile", "pr", "mr"]
+}
