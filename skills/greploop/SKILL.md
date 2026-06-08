@@ -17,6 +17,12 @@ allowed-tools: Bash(gh:*) Bash(glab:*) Bash(git:*) Bash(p4:*)
 
 Iteratively fix a PR/MR/CL until Greptile gives a perfect review: 5/5 confidence, zero unresolved comments.
 
+> **Looking for a faster loop?** This skill is the **outer loop** — it operates on an open PR/MR/CL,
+> triggers the Greptile bot, polls its check run, and resolves review threads. If you just want to
+> get a change clean *before* opening a PR and have the [Greptile CLI](https://www.greptile.com/cli)
+> installed, use [`greploop-local`](../greploop-local/SKILL.md) instead — it runs `greptile review`
+> on your local branch in ~60s with no push or webhook.
+
 ## Inputs
 
 - **PR/MR/CL number** (optional): If not provided, detect the PR/MR for the current branch, or the default pending changelist for p4.
