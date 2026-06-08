@@ -1,0 +1,16 @@
+{
+  "name": "greptile",
+  "owner": {
+    "name": "Greptile",
+    "url": "https://github.com/greptileai"
+  },
+  "description": "Greptile code-review skills for Claude Code",
+  "plugins": [
+    {
+      "name": "greptile",
+      "source": "./",
+      "description": "Automated PR/MR/CL review workflows: check-pr and greploop.",
+      "version": "1.3.0"
+    }
+  ]
+}
